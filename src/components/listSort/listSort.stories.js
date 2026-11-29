@@ -23,6 +23,9 @@ const Default = {
         controls: ['sort'],
         title: 'List Sort'
     },
+    parameters: {
+        layout: 'flexColumn'
+    },
     render: args => {
         return html`<list-manager ${attrString(args)}>
             <arpa-zone name="sort-options">

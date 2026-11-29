@@ -1,18 +1,13 @@
 /**
+ * @typedef {import('../listManager/listManager.js').default} ListManager
+ * @typedef {import('./listFilters.types').ListFiltersConfigType} ListFiltersConfigType
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/forms').FormComponent} FormComponent
- * @typedef {import('@arpadroid/forms').Field} Field
  * @typedef {import('@arpadroid/forms').SelectCombo} SelectCombo
  * @typedef {import('@arpadroid/forms').NumberField} NumberField
- * @typedef {import('../listManager/listManager.js').default} ListManager
- * @typedef {import('@arpadroid/services').Router} Router
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
- * @typedef {import('./listFilters.types').ListFiltersConfigType} ListFiltersConfigType
- * @typedef {import('./listFilters.types').ListFiltersSubmitPayloadType} ListFiltersSubmitPayloadType
- * @typedef {import('@arpadroid/forms').FormSubmitType} FormSubmitType
- * @typedef {import('@arpadroid/navigation').NavList} NavList
  */
-import { mergeObjects, $map, editURL, defineCustomElement } from '@arpadroid/tools';
+import { mergeObjects, $map, defineCustomElement } from '@arpadroid/tools';
 import { ArpaElement, getArpaElementMatch } from '@arpadroid/ui';
 
 const html = String.raw;
@@ -33,20 +28,19 @@ class ListFilters extends ArpaElement {
 
     async $initializeProperties() {
         await super.$initializeProperties();
-
         this.list = /** @type {ListManager | null} */ (
             getArpaElementMatch(this, el => el.classList.contains('arpaList') || el.classList.contains('gallery'))
         );
         this.router = this.list?.getRouter();
         this.listResource = this.list?.listResource;
-        this.listResource?.on('payload', () => this._hasRendered && this.update());
         this.pageFilter = this.listResource?.pageFilter;
         this.perPageFilter = this.listResource?.perPageFilter;
         return true;
     }
 
     getPerPageOptions() {
-        return this.list?.getProp('perPageOptions') || this.getProp('perPageOptions');
+        const listOptions = this.list?.getArrayProp('perPageOptions');
+        return (listOptions?.length && listOptions) || this.getArrayProp('perPageOptions');
     }
 
     getLabel() {
@@ -71,10 +65,10 @@ class ListFilters extends ArpaElement {
             nav-class="listFilters__nav"
         >
             <arpa-zone name="nav">
-                <div class="listFilters__content">
+                <div class="listFilters__content" zone="list-filters">
                     <arpa-node
                         tag="arpa-form"
-                        name="form"
+                        name="listFiltersForm"
                         variant="compact"
                         id="${this.list?.getProp('id')}-filters-form"
                         has-submit="false"
@@ -86,7 +80,6 @@ class ListFilters extends ArpaElement {
                             icon="auto_stories"
                             id="pagination-filters"
                             label="Pagination"
-                            open
                         >
                             <select-combo
                                 id="perPage"
@@ -119,12 +112,7 @@ class ListFilters extends ArpaElement {
         await super.$initializeNodes();
         this.menuNode = /** @type {IconMenu} */ (this.querySelector('icon-menu'));
         await this.menuNode?.onRendered();
-        /** @type {NavList | null} */
-        this.comboNode = this.menuNode?.navigation;
-        this.comboNode?.setAttribute('zone', 'list-filters');
-        this.form = /** @type {FormComponent | undefined} */ (
-            this.comboNode?.querySelector('arpa-form') || this.comboNode?.nodes.form
-        );
+        this.form = /** @type {FormComponent} */ (this.querySelector('arpa-form'));
         this.pageField = /** @type {NumberField} */ (this.form?.getField('page'));
         return true;
     }
@@ -138,19 +126,6 @@ class ListFilters extends ArpaElement {
     onPerPageChange(value, field, event) {
         this.form?.submitForm(event);
     }
-    /**
-     * Updates the list filters.
-     * @param {ListResource} [listResource]
-     */
-    async update(listResource = this.listResource) {
-        await this.promise;
-        this.pageField?.setValue(listResource?.getPage());
-        this.pageField?.setMax(listResource?.getTotalPages() || 1);
-        const perPage = listResource?.getPerPage();
-        this.perPageField = /** @type {SelectCombo} */ (this.form?.getField('perPage'));
-
-        perPage && this.perPageField?.setValue(perPage?.toString());
-    }
 
     /**
      * Called when the form is submitted.
@@ -162,13 +137,7 @@ class ListFilters extends ArpaElement {
             payload.page = 1;
             this.pageField?.setValue(1);
         }
-        if (this.router) {
-            const newURL = editURL(window.location.href, {
-                [this.list?.getParamName('page') || 'page']: payload.page,
-                [this.list?.getParamName('perPage') || 'perPage']: payload.perPage
-            });
-            this.router?.go(newURL);
-        }
+        this.listResource?.updateFilters(payload);
         return false;
     }
 

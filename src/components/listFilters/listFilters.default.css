@@ -9,3 +9,7 @@
         justify-content: space-between;
     }
 }
+
+.listFilters__nav {
+    max-height: none;
+}

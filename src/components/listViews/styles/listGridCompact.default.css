@@ -17,16 +17,15 @@
         font-size: 1rem;
     }
 
-    .listItem__titleIcon {
-        display: none;
+    .listItem__titleIcon,
+    > .listItem__main > .listItem__contentWrapper {
+        truncate-text.listItem__content {
+            display: none;
+        }
     }
 
     .listItem__contentHeader {
         gap: 0.25rem;
-    }
-
-    .listItem__content {
-        display: none;
     }
 
     .listItem__image__controlsOverlay {

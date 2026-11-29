@@ -19,13 +19,14 @@ const Default = {
     },
     args: {
         ...ListStory.args,
-        controls: ['search'],
+        controls: ['search', 'filters'],
         id: 'list-search',
         title: null,
         hasInfo: true,
         hasSelection: false,
         searchPlaceholder: 'List Search',
-        hasItemsTransition: true
+        hasItemsTransition: true,
+        itemsPerPage: 5
     },
     render: renderSimple
 };
@@ -38,8 +39,7 @@ export const Test = {
     parameters: testParams,
     args: {
         id: 'test-search',
-        searchPlaceholder: 'List Search Test',
-        itemsPerPage: 5
+        searchPlaceholder: 'List Search Test'
     },
     play: async ({ canvasElement, step, canvas }) => {
         const setup = await playSetup(canvasElement);
