@@ -77,10 +77,6 @@ class ListManagerItem extends ListItem {
     // #region Has
     //////////////////
 
-    async hasNav() {
-        return this.hasContent('nav') || this.zonesByName?.has('nav') || this._config?.nav;
-    }
-
     canRenderRhs() {
         return Boolean(super.canRenderRhs() || this.hasContent('nav') || this.zonesByName?.has('nav'));
     }
@@ -112,7 +108,7 @@ class ListManagerItem extends ListItem {
     $renderBlueprint() {
         return html`
             ${super.$renderBlueprint()}
-            <arpa-node tag="icon-menu" name="nav" id="{id}-nav" can-render="hasNav()"></arpa-node>
+            <arpa-node tag="icon-menu" name="nav" id="{id}-nav"></arpa-node>
         `;
     }
 

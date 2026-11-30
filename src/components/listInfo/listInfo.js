@@ -11,10 +11,7 @@ class ListInfo extends ArpaElement {
     /** @type {ListInfoConfigType} */
     _config = this._config;
 
-    /**
-     * Default component config.
-     * @returns {ListInfoConfigType}
-     */
+    /** @returns {ListInfoConfigType} */
     getDefaultConfig() {
         this.i18nKey = 'list-manager';
         /** @type {ListInfoConfigType} */
@@ -23,7 +20,13 @@ class ListInfo extends ArpaElement {
             hasPrevNext: true,
             hasRefresh: true,
             hasClearFilters: true,
-            fastRender: true
+            fastRender: true,
+            txtClearFilters: this.i18nText('txtClearFilters'),
+            txtNoResults: this.i18nText('txtNoResults'),
+            txtResults: this.i18nText('txtResults'),
+            txtNextPage: this.i18nText('txtNextPage'),
+            txtPrevPage: this.i18nText('txtPrevPage'),
+            txtRefresh: this.i18nText('txtRefresh')
         };
         return mergeObjects(super.getDefaultConfig(), conf);
     }
@@ -41,7 +44,7 @@ class ListInfo extends ArpaElement {
     }
 
     hasPrevNext() {
-        if (!this.getProp('has-prev-next')) return false;
+        if (!this.getProp('hasPrevNext')) return false;
         if ((this.listResource?.getTotalPages() || 0) <= 1) return false;
         return true;
     }
@@ -51,7 +54,7 @@ class ListInfo extends ArpaElement {
     }
 
     canClearFilters() {
-        return Boolean(this.getProp('has-clear-filters') && this.listResource?.canClearFilters());
+        return Boolean(this.getProp('hasClearFilters') && this.listResource?.canClearFilters());
     }
 
     hasSearchResults() {
@@ -80,7 +83,9 @@ class ListInfo extends ArpaElement {
                 class="listInfo__text"
                 can-render="getQuery() && !hasSearchResults()"
             >
-                <i18n-replace name="result"><strong>{getQuery()}</strong></i18n-replace>
+                <i18n-replace name="result">
+                    <strong>{getQuery()}</strong>
+                </i18n-replace>
             </arpa-node>
 
             <arpa-node
@@ -90,62 +95,71 @@ class ListInfo extends ArpaElement {
                 class="listInfo__text"
                 can-render="getQuery() && hasSearchResults()"
             >
-                <i18n-replace name="resultCount"><strong>${resultTotal}</strong></i18n-replace>
-                <i18n-replace name="result"><strong>{getQuery()}</strong></i18n-replace>
+                <i18n-replace name="resultCount"
+                    ><span class="listInfo__text--emphasis">${resultTotal}</span>
+                </i18n-replace>
+                <i18n-replace name="result" class="listInfo__text--emphasis"
+                    ><span class="listInfo__text--emphasis">{getQuery()}</span></i18n-replace
+                >
             </arpa-node>
+
             <arpa-node name="allResultsText" tag="span" class="text" can-render="canRenderAllResultsText()">
-                <span class="listInfo__text--short">${firstItem} - ${lastItem} / ${resultTotal}</span>
+                <span class="listInfo__text--short"> ${firstItem} - ${lastItem} / ${resultTotal}</span>
                 <i18n-text key="${this.i18nKey}.txtAllResults" class="listInfo__text--verbose">
-                    <i18n-replace name="resultCount"><strong>${resultTotal}</strong></i18n-replace>
-                    <i18n-replace name="pageCount"><strong>${firstItem} - ${lastItem}</strong></i18n-replace>
+                    <i18n-replace name="resultCount">
+                        <strong>${resultTotal}</strong>
+                    </i18n-replace>
+                    <i18n-replace name="pageCount">
+                        <strong>${firstItem} - ${lastItem}</strong>
+                    </i18n-replace>
                 </i18n-text>
             </arpa-node>
 
-            <div class="listInfo__buttons">
+            <arpa-node name="buttons">
                 <arpa-node
-                    name="clearFiltersButton"
                     tag="icon-button"
+                    name="clearFiltersButton"
                     class="listInfo__clearFilters"
                     icon="block"
                     can-render="canClearFilters()"
-                    tooltip="${this.i18nText('txtClearFilters')}"
+                    tooltip="{txtClearFilters}"
                     tooltip-position="bottom-right"
                     on-click="{handleClearFilters}"
                 ></arpa-node>
 
                 <arpa-node
-                    name="refreshButton"
                     tag="icon-button"
+                    name="refreshButton"
                     class="listInfo__refresh"
                     icon="refresh"
                     can-render="hasRefresh"
-                    tooltip="${this.i18nText('txtRefresh')}"
+                    tooltip="{txtRefresh}"
                     tooltip-position="bottom-right"
                     on-click="{handleRefresh}"
                 ></arpa-node>
 
                 <arpa-node
-                    name="previousButton"
                     tag="icon-button"
+                    name="previousButton"
                     class="listInfo__previous"
                     icon="skip_previous"
                     can-render="hasPrevNext()"
-                    tooltip="${this.i18nText('txtPrevPage')}"
+                    tooltip="{txtPrevPage}"
                     tooltip-position="bottom-right"
                     on-click="{handlePreviousPage}"
                 ></arpa-node>
 
                 <arpa-node
-                    name="nextButton"
                     tag="icon-button"
+                    name="nextButton"
                     class="listInfo__next"
                     icon="skip_next"
                     can-render="hasPrevNext()"
-                    tooltip="${this.i18nText('txtNextPage')}"
+                    tooltip="{txtNextPage}"
                     tooltip-position="bottom-right"
                     on-click="{handleNextPage}"
                 ></arpa-node>
-            </div>
+            </arpa-node>
         `;
     }
 
@@ -155,9 +169,7 @@ class ListInfo extends ArpaElement {
 
     handleRefresh = () => this.listResource?.refresh();
 
-    handleClearFilters = () => {
-        this.listResource?.clearFilters(true);
-    };
+    handleClearFilters = () => this.listResource?.clearFilters(true);
 }
 
 defineCustomElement('list-info', ListInfo);

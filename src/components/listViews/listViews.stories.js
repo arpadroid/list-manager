@@ -6,7 +6,6 @@
  */
 
 import { attrString } from '@arpadroid/tools';
-import { Static as ListStory } from '../listManager/stories/listManager.stories.js';
 import { userEvent, within, waitFor, expect } from 'storybook/test';
 import { playSetup, renderSimple } from '../listManager/stories/listManager.stories.util.js';
 
@@ -14,10 +13,9 @@ const html = String.raw;
 
 /** @type {Meta} */
 const Default = {
-    ...ListStory,
     title: 'List Manager/Controls/Views',
     args: {
-        ...ListStory.args,
+        hasResource: true,
         hasPager: false,
         controls: 'views',
         id: 'list-views',
@@ -46,16 +44,14 @@ export const Test = {
     play: async ({ canvasElement, step }) => {
         const setup = await playSetup(canvasElement);
         const { canvas, listNode } = setup;
-        await listNode?.onRendered();
+        await listNode?.onRendered({ patient: true });
         /** @type {IconMenu | null} */
         const iconMenu = canvasElement.querySelector('list-views icon-menu');
-        const viewsMenu = /** @type {HTMLElement | null} */ (iconMenu?.navigation);
-        if (!viewsMenu) {
-            throw new Error('Views menu not found');
-        }
+        const viewsMenu = /** @type {HTMLElement} */ (iconMenu?.navigation);
+
+        const delay = 100;
 
         await listNode?.setView('list');
-        await listNode?.promise;
         await step('Renders the menu with the expected views', async () => {
             expect(viewsMenu).toBeInTheDocument();
             await waitFor(() => {
@@ -73,7 +69,7 @@ export const Test = {
 
         await step('Opens the Views menu and verifies the list item is selected', async () => {
             const viewsButton = canvas.getByRole('button', { name: /Views/i });
-            await userEvent.click(viewsButton);
+            await userEvent.click(viewsButton, { delay });
             await waitFor(() => {
                 const listView = within(viewsMenu).getByText('List').closest('button');
                 expect(listView).toHaveAttribute('aria-current', 'location');
@@ -83,7 +79,7 @@ export const Test = {
 
         await step('Clicks on the Grid view and verifies the list item is selected', async () => {
             const gridView = within(viewsMenu).getByText('Grid').closest('button');
-            gridView && userEvent.click(gridView);
+            gridView && userEvent.click(gridView, { delay });
             await waitFor(() => {
                 expect(gridView).toHaveAttribute('aria-current', 'location');
                 expect(listNode).toHaveClass('listView--grid');
@@ -92,7 +88,7 @@ export const Test = {
 
         await step('Clicks on the Grid Compact view and verifies the list item is selected', async () => {
             const gridCompactView = within(viewsMenu).getByText('Grid Compact').closest('button');
-            gridCompactView && userEvent.click(gridCompactView);
+            gridCompactView && userEvent.click(gridCompactView, { delay });
             await waitFor(() => {
                 expect(gridCompactView).toHaveAttribute('aria-current', 'location');
                 expect(listNode).toHaveClass('listView--grid-compact');
@@ -101,7 +97,7 @@ export const Test = {
 
         await step('Clicks on the List Compact view and verifies the list item is selected', async () => {
             const listCompactView = within(viewsMenu).getByText('List Compact').closest('button');
-            listCompactView && userEvent.click(listCompactView);
+            listCompactView && userEvent.click(listCompactView, { delay });
             await waitFor(() => {
                 expect(listCompactView).toHaveAttribute('aria-current', 'location');
                 expect(listNode).toHaveClass('listView--list-compact');
@@ -110,7 +106,6 @@ export const Test = {
                 expect(listNode).not.toHaveClass('listView--grid-compact');
                 expect(listNode?.querySelector('list-manager-item tag-list')).toBeInTheDocument();
             });
-
         });
 
         await step('Returns to the List view and verifies the list item is selected', async () => {
@@ -137,11 +132,11 @@ export const CustomView = {
     },
     play: async ({ canvasElement, step }) => {
         const setup = await playSetup(canvasElement);
-        await new Promise(resolve => requestAnimationFrame(resolve));
         const { listNode, canvas } = setup;
+        await listNode?.onRendered({ patient: true });
+
         await step('Renders the custom view', async () => {
             await listNode?.setView('custom-view');
-            await listNode?.promise;
             expect(listNode).toHaveClass('listView--custom-view');
             expect(canvas.getByRole('heading', { name: /Custom View/i })).toBeInTheDocument();
             await waitFor(() => {
@@ -158,10 +153,7 @@ export const CustomView = {
         await step('Opens the Views menu and verifies the custom view item is selected', async () => {
             /** @type {IconMenu | null} */
             const iconMenu = canvasElement.querySelector('list-views icon-menu');
-            const viewsMenu = /** @type {HTMLElement | null} */ (iconMenu?.navigation);
-            if (!viewsMenu) {
-                throw new Error('Views menu not found');
-            }
+            const viewsMenu = /** @type {HTMLElement} */ (iconMenu?.navigation);
             const viewsButton = canvas.getByRole('button', { name: /Views/i });
             await userEvent.click(viewsButton);
             await waitFor(() => {
@@ -183,24 +175,7 @@ export const CustomView = {
                     </info-message>
                 </arpa-zone>
 
-                <!-- Custom View Template -->
-
-                <template
-                    template-type="view"
-                    id="custom-view"
-                    label="Custom View"
-                    icon="dashboard"
-                    title-icon="dashboard"
-                >
-                    <arpa-node name="main">
-                        <div class="test-image-container">{image}</div>
-                        <div class="listItem__customView__content">
-                            <div class="listItem__customView__header">{titleWrapper}{subtitle}{nav}</div>
-                            <arpa-node name="content" class="listItem__customView__body" is-content></arpa-node>
-                            custom text {tags}
-                        </div>
-                    </arpa-node>
-                </template>
+                <!-- List item template -->
                 <template
                     template-type="list-item"
                     template-mode="append"
@@ -217,6 +192,32 @@ export const CustomView = {
                         <nav-link link="javascript:void(0)" icon-right="edit">Edit</nav-link>
                     </arpa-zone>
                     <arpa-zone name="content">{legacy}</arpa-zone>
+                </template>
+
+                <!-- Custom View Template -->
+                <template
+                    template-type="view"
+                    id="custom-view"
+                    label="Custom View"
+                    icon="dashboard"
+                    title-icon="dashboard"
+                >
+                    <arpa-node name="main">
+                        <div class="test-image-container">{image}</div>
+                        <div class="listItem__customView__content">
+                            <div class="listItem__customView__header">
+                                <arpa-node name="titleWrapper" href="{titleLink}" tag="{getTitleTag()}">
+                                    {titleIcon} {title}
+                                </arpa-node>
+                                {subtitle}{nav}
+                            </div>
+                            <arpa-node name="content" class="listItem__customView__body" is-content></arpa-node>
+
+                            <p class="custom-text">custom text</p>
+
+                            {tags}
+                        </div>
+                    </arpa-node>
                 </template>
             </list-manager>
 
@@ -235,49 +236,41 @@ export const CustomView = {
 
                     .listItem__content {
                         display: block;
+                        line-height: 1.5;
                     }
 
                     .listItem__image {
                         float: right;
-                        margin: 0rem 0 0.5rem 2rem;
+                        margin: 0rem 0 2rem 2rem;
+                        display: block;
+                        width: 30%;
                     }
 
                     .listItem__main {
                         flex: none;
                         display: block;
-
-                        margin-top: 10px;
                         max-width: 100%;
-                        width: 100%;
                     }
 
                     .listItem__customView__body {
                         margin-top: 1.2rem;
-                        text-align: justify;
                     }
 
                     .listItem__customView__header {
                         display: flex;
                         align-items: center;
                         gap: 1rem;
-                        .listItem__titleWrapper {
-                            flex: 1;
-                        }
                     }
 
                     .iconMenu {
-                        margin-top: 0;
                         flex: 0 1 auto;
                     }
-
-                    .listItem__nav {
-                        align-self: flex-start;
-                        margin-left: 0;
-
-                        .iconButton {
-                            --size: 1.5rem;
-                        }
-                    }
+                }
+                .custom-text {
+                    font-style: italic;
+                    font-weight: bold;
+                    padding: 0.5rem 0;
+                    position: relative;
                 }
             </style>
         `;

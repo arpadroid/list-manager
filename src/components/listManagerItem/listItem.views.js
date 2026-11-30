@@ -25,7 +25,6 @@ export const ListView = {
             </arpa-node>
             {iconRight}
         </arpa-node>
-
         <arpa-node name="rhs"></arpa-node>
     `
 };

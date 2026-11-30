@@ -1,7 +1,6 @@
 /**
  * @typedef {import('@arpadroid/forms').SelectCombo} SelectCombo
  * @typedef {import('@arpadroid/forms').FormComponent} FormComponent
- * @typedef {import('@arpadroid/forms').Field} Field
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
  * @typedef {import('../listManager/listManager.js').default} ListManager
@@ -13,7 +12,7 @@ import { defineCustomElement } from '@arpadroid/tools';
 
 const html = String.raw;
 class MultiSelect extends ArpaElement {
-    // #region INITIALIZATION
+    // #region Setup
 
     $preInitialize() {
         this.i18nKey = 'list-manager.multiSelect';
@@ -43,7 +42,7 @@ class MultiSelect extends ArpaElement {
 
     // #endregion
 
-    // #region GETTERS
+    // #region Get
 
     getIcon() {
         return this.resource?.hasSelections() ? this.getSelectedIcon() : 'filter_none';
@@ -70,7 +69,7 @@ class MultiSelect extends ArpaElement {
 
     // #endregion
 
-    // #region RENDERING
+    // #region Render
 
     $renderTemplate() {
         const formId = this.list?.id + '-multiSelectForm';

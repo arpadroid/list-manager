@@ -25,7 +25,6 @@ const Default = {
         hasInfo: true,
         hasSelection: false,
         searchPlaceholder: 'List Search',
-        hasItemsTransition: true,
         itemsPerPage: 5
     },
     render: renderSimple

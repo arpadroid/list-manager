@@ -4,7 +4,6 @@
  * @typedef {import('@storybook/web-components-vite').Meta<ListManagerConfigType>} Meta
  * @typedef {import('@storybook/web-components-vite').StoryObj<ListManagerConfigType>} StoryObj
  */
-import { Static as ListStory } from '../listManager/stories/listManager.stories.js';
 import { within, waitFor, expect, userEvent } from 'storybook/test';
 import { attrString } from '@arpadroid/tools';
 import { playSetup } from '../listManager/stories/listManager.stories.util.js';
@@ -14,33 +13,28 @@ const html = String.raw;
 
 /** @type {Meta} */
 const Default = {
-    ...ListStory,
     title: 'List Manager/Controls/Sort',
     component: 'list-manager',
     args: {
         hasResource: true,
         id: 'list-sort',
+        hasInfo: true,
         controls: ['sort'],
-        title: 'List Sort'
+        title: 'List Sort',
+        itemsPerPage: 5
     },
     parameters: {
         layout: 'flexColumn'
     },
     render: args => {
         return html`<list-manager ${attrString(args)}>
-            <arpa-zone name="sort-options">
-                <nav-link param-value="title" icon-right="sort_by_alpha" default> Title </nav-link>
-                <nav-link param-value="date" icon-right="calendar_month"> Date </nav-link>
-            </arpa-zone>
-            <template
-                template-type="list-item"
-                template-mode="append"
-                truncate-content="50"
-                image="{portraitURL}"
-                truncate-button
-            >
+            <template template-type="list-item" template-mode="append" truncate-lines="2" image="{portraitURL}">
                 <arpa-zone name="content">{legacy}</arpa-zone>
             </template>
+            <arpa-zone name="sort-options">
+                <nav-link param-value="title" icon-right="sort_by_alpha"> Title </nav-link>
+                <nav-link param-value="date" icon-right="calendar_month" default> Date </nav-link>
+            </arpa-zone>
         </list-manager>`;
     },
     play: async ({ canvasElement }) => {
@@ -110,9 +104,8 @@ export const Test = {
         });
 
         await step('Opens the sort menu and verifies "title" sort is selected.', async () => {
-            await userEvent.click(sortByButton, { delay: 30});
+            await userEvent.click(sortByButton);
             await waitFor(() => {
-                const sortByCombo = sortByMenu.navigation;
                 expect(sortByCombo.querySelector('a[aria-current="page"]')).toHaveTextContent('Title');
                 expect(sortByCombo).toBeVisible();
             });
@@ -150,11 +143,31 @@ export const Test = {
             await waitFor(() => {
                 expect(sortOrderButton).toHaveTextContent('descending');
                 assertItemIndex('Pablo Picasso', 0);
-                // const item2 = canvas.getByText('Leonardo da Vinci').closest('list-manager-item');
                 assertItemIndex('Leonardo da Vinci', 1);
                 assertItemIndex('Phidias', 2);
             });
         });
+
+        await step(
+            'Selects title again clears filters and verifies the default value "date" is selected.',
+            async () => {
+                const titleLink = combo.getByText('Title').closest('a');
+                await userEvent.click(titleLink);
+
+                await waitFor(() => {
+                    expect(sortByMenu.querySelector('a[aria-current="page"]')).toHaveTextContent('Title');
+                    assertItemIndex('Phidias', 0);
+                });
+
+                const clearBtn = canvas.getByRole('button', { name: 'Clear filters' });
+                expect(clearBtn).toBeInTheDocument();
+                await userEvent.click(clearBtn);
+                await waitFor(() => {
+                    expect(sortByCombo.querySelector('a[aria-current="page"]')).toHaveTextContent('Date');
+                    assertItemIndex('Pablo Picasso', 0);
+                });
+            }
+        );
     }
 };
 

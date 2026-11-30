@@ -71,7 +71,6 @@ const ListManagerStory = {
         id: 'list-manager',
         title: '',
         hasMessages: true,
-        hasItemsTransition: true,
         hasInfo: true,
         hasResource: true,
         controls: ['search', 'sort', 'views', 'multiselect', 'filters'],
@@ -141,7 +140,6 @@ export const Static = {
     args: {
         id: 'list-manager-static',
         title: 'List Component',
-        hasItemsTransition: true,
         hasResource: true
     },
     play: async ({ canvasElement, canvas, step, args }) => {
@@ -161,7 +159,6 @@ export const Test = {
     args: {
         id: 'list-manager-test',
         title: 'List Component',
-        hasItemsTransition: true,
         hasResource: true
     },
     play: async ({ canvasElement, canvas, step }) => {

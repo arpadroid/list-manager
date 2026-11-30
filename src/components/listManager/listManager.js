@@ -36,10 +36,12 @@ class ListManager extends List {
             controlsComponent: 'list-controls',
             hasControls: undefined,
             hasInfo: false,
+            hasItemsTransition: true,
             hasMessages: false,
             hasMiniSearch: true,
             itemComponent: ListManagerItem,
             itemTag: 'list-manager-item',
+            nodesConfig: super.getNodesConfig(),
             paramNamespace: '',
             perPageParam: 'perPage',
             searchParam: 'search',
@@ -48,8 +50,7 @@ class ListManager extends List {
             sortDefault: undefined,
             sortDirParam: 'sortDir',
             sortOptions: [],
-            tagName: 'list-manager',
-            nodesConfig: super.getNodesConfig()
+            tagName: 'list-manager'
         };
         return mergeObjects(defaults, conf);
     }

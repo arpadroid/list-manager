@@ -140,8 +140,6 @@ class ListFilters extends ArpaElement {
         this.listResource?.updateFilters(payload);
         return false;
     }
-
-    // #endregion
 }
 
 defineCustomElement('list-filters', ListFilters);

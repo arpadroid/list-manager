@@ -2,7 +2,6 @@
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/services').Router} Router
  * @typedef {import('@arpadroid/navigation').NavLink} NavLink
- * @typedef {import('../listManagerItem/listManagerItem.js').default} ListManagerItem
  * @typedef {import('./listViews.types').ListViewConfigType} ListViewConfigType
  * @typedef {import('./listViews.types').ListViewsConfigType} ListViewsConfigType
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
@@ -21,7 +20,6 @@ class ListViews extends ArpaElement {
     /** @type {ListViewsConfigType} */
     _config = this._config;
     getDefaultConfig() {
-        this.bind('$onChange');
         /** @type {ListViewsConfigType} */
         const conf = {
             icon: 'visibility',
@@ -56,10 +54,6 @@ class ListViews extends ArpaElement {
         return mergeObjects(super.getDefaultConfig(), conf);
     }
 
-    hasViews() {
-        return this.getViewsConfig()?.length > 1;
-    }
-
     _preRender() {
         super._preRender();
         /** @type {ListManager | null} */
@@ -81,7 +75,11 @@ class ListViews extends ArpaElement {
 
     // #endregion
 
-    // #region ACCESSORS
+    // #region Get
+
+    hasViews() {
+        return this.getViewsConfig()?.length > 1;
+    }
 
     /**
      * Returns the options.
@@ -100,16 +98,6 @@ class ListViews extends ArpaElement {
         return opt?.filter(link => link.value && this.getViewsConfig()?.includes(link.value));
     }
 
-    /**
-     * Returns whether the view is selected.
-     * @param {string} view
-     * @returns {boolean}
-     */
-    isSelected(view = 'list') {
-        const val = this.viewFilter?.getValue() || 'list';
-        return val === view;
-    }
-
     getDefaultOptions() {
         return this.list?._config?.viewOptions ?? this._config?.defaultOptions;
     }
@@ -122,6 +110,27 @@ class ListViews extends ArpaElement {
         const rv = this.list?.getArrayProp('views') ?? this.getArrayProp('views') ?? [];
         return Array.isArray(rv) ? rv : [];
     }
+
+    /**
+     * Checks if the view exists.
+     * @param {string} view
+     * @returns {boolean}
+     */
+    viewExists(view) {
+        return this.getOptions().some(option => option.value === view);
+    }
+
+    /**
+     * Returns whether the view is selected.
+     * @param {string} view
+     * @returns {boolean}
+     */
+    isSelected(view = 'list') {
+        const val = this.viewFilter?.getValue() || 'list';
+        return val === view;
+    }
+
+    // #region Render
 
     $renderTemplate() {
         return html`<arpa-node
@@ -151,7 +160,7 @@ class ListViews extends ArpaElement {
             })}
             icon-right="${iconRight}"
             handler-data-value="${value}"
-            on-click="{$onChange}"
+            on-click="{onViewChange}"
             data-view="${value}"
         >
             ${title}
@@ -169,10 +178,7 @@ class ListViews extends ArpaElement {
         return true;
     }
 
-    /**
-     * Sets the view.
-     * @param {string} view
-     */
+    /** @param {string} view */
     async setView(view) {
         if (!this.viewExists(view)) {
             view = String(this.viewFilter?.getDefaultValue() || '');
@@ -182,19 +188,7 @@ class ListViews extends ArpaElement {
         this.applyView(view);
     }
 
-    /**
-     * Checks if the view exists.
-     * @param {string} view
-     * @returns {boolean}
-     */
-    viewExists(view) {
-        return this.getOptions().some(option => option.value === view);
-    }
-
-    /**
-     * Applies the view.
-     * @param {string} view
-     */
+    /** @param {string} view */
     async applyView(view) {
         if (!view) return;
         this.list?.setView(view);
@@ -205,10 +199,7 @@ class ListViews extends ArpaElement {
         selected?.setAttribute('aria-current', 'location');
     }
 
-    /**
-     * Initializes the view.
-     * @param {string} [view]
-     */
+    /** @param {string} [view] */
     initializeView(view = String(this.viewFilter?.getValue() || '')) {
         if (!this.viewExists(view)) {
             view = String(this.viewFilter?.getDefaultValue() || '');
@@ -219,13 +210,13 @@ class ListViews extends ArpaElement {
 
     // #endregion
 
-    // #region EVENTS
+    // #region Events
 
     /**
      * On change view callback.
      * @param {Event} event
      */
-    $onChange(event) {
+    onViewChange(event) {
         const target = /** @type {HTMLElement} */ (event?.currentTarget);
         const navLink = /** @type {NavLink | null} */ (target?.closest('nav-link'));
         event.preventDefault();

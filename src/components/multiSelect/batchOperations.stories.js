@@ -1,15 +1,12 @@
 /**
- * @typedef {import('../listManager/listManager.js').default} ListManager
  * @typedef {import('../listManager/listManager.types.js').ListManagerConfigType} ListManagerConfigType
  * @typedef {import('../listManagerItem/listManagerItem.js').default} ListManagerItem
- * @typedef {import('@arpadroid/forms').SelectCombo} SelectCombo
  * @typedef {import('@arpadroid/forms').Field} Field
+ * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
  * @typedef {import('@storybook/web-components-vite').Meta<ListManagerConfigType>} Meta
  * @typedef {import('@storybook/web-components-vite').StoryObj<ListManagerConfigType>} Story
- * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
  */
 
-import { Static as ListStory } from '../listManager/stories/listManager.stories.js';
 import { within, waitFor, userEvent, expect } from 'storybook/test';
 import { attrString } from '@arpadroid/tools';
 import { testParams } from '@arpadroid/module/storybook/helper';
@@ -19,16 +16,15 @@ const html = String.raw;
 
 /** @type {Meta} */
 const Default = {
-    ...ListStory,
     title: 'List Manager/Controls/Batch Operations',
     parameters: {
         layout: 'flexColumn'
     },
     args: {
-        ...ListStory.args,
         id: 'batch-operations',
         controls: ['multiselect'],
-        title: 'Batch Operations'
+        title: 'Batch Operations',
+        hasResource: true
     },
     render: args => {
         return html`
@@ -57,17 +53,13 @@ export const Test = {
         id: 'test-batch-operations'
     },
     play: async ({ canvasElement, step, canvas }) => {
-        await playSetup(canvasElement);
-        await waitFor(() => {
-            expect(canvasElement.querySelector('.listMultiSelect__form')).toBeInTheDocument();
-        });
+        const { listNode } = await playSetup(canvasElement);
+        await listNode?.onRendered({ patient: true });
 
         const button = canvas.getByRole('button', { name: /Batch Operations/i });
         const iconMenu = /** @type {IconMenu} */ (button.closest('icon-menu'));
-        await iconMenu.onRendered();
         const combo = /** @type {HTMLElement} */ (iconMenu.nodes.nav);
         const formNode = /** @type {HTMLFormElement} */ (combo.querySelector('arpa-form'));
-        const form = within(formNode);
 
         const getItemCheckbox = () => canvasElement.querySelector('.listItem__checkbox');
 
@@ -77,9 +69,9 @@ export const Test = {
 
             await waitFor(() => {
                 expect(within(combo).getByText('Batch operations')).toBeInTheDocument();
-                expect(form.getAllByText('No items selected')).toHaveLength(1);
-                expect(form.getByText('Select all')).toBeInTheDocument();
-                expect(form.getByText('Show selected only')).toBeInTheDocument();
+                expect(canvas.getAllByText('No items selected')).toHaveLength(1);
+                expect(canvas.getByText('Select all')).toBeInTheDocument();
+                expect(canvas.getByText('Show selected only')).toBeInTheDocument();
             });
         });
 
@@ -92,33 +84,32 @@ export const Test = {
             await listItem.promise;
             const checkbox = await waitFor(() => listItem.querySelector('input[type="checkbox"]'));
             expect(checkbox).toBeInTheDocument();
-            checkbox && (await userEvent.click(checkbox, { delay: 50 }));
+            checkbox && (await userEvent.click(checkbox));
         });
 
         await step('Clicks on Select all and verifies the selected item count.', async () => {
             const filtersMenu = canvas.getByRole('button', { name: /Batch Operations/i });
 
-            await userEvent.click(filtersMenu, { delay: 50 });
+            await userEvent.click(filtersMenu);
 
             const toggleAll = /** @type {Field} */ (formNode.getField('toggleAll'));
             const input = /** @type {HTMLInputElement} */ (toggleAll.input);
-            await userEvent.click(input, { delay: 50 });
+            await userEvent.click(input);
             await waitFor(() => {
                 expect(within(formNode).getByText('50 items selected')).toBeInTheDocument();
             });
         });
 
         await step('Clicks on "Select an action" and verifies the dropdown menu.', async () => {
-            await userEvent.click(form.getByText('Select an action'), { delay: 50 });
+            await userEvent.click(canvas.getByText('Select an action'));
         });
 
         await step('Clicks on "Delete" and verifies the dialog.', async () => {
             const options = /** @type {HTMLElement} */ (
                 canvasElement.querySelector('.listMultiSelect__combo select-options')
             );
-            await new Promise(resolve => setTimeout(resolve, 0));
             const button = /** @type {HTMLButtonElement} */ (options?.querySelector('button'));
-            await userEvent.click(button, { delay: 50 });
+            await userEvent.click(button);
             await waitFor(() => {
                 const dialog = /** @type {HTMLElement} */ (document.querySelector('delete-dialog'));
                 expect(dialog).toBeInTheDocument();
