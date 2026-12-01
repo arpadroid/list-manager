@@ -18,8 +18,6 @@ const html = String.raw;
  * @returns {Promise<ListManagerPlaySetupResponseType>}
  */
 export async function playSetup(canvasElement, options) {
-    await customElements.whenDefined('list-manager');
-    await customElements.whenDefined('list-manager-item');
     const { initList = true, preRenderCallback, items } = options || {};
     const canvas = within(canvasElement);
 

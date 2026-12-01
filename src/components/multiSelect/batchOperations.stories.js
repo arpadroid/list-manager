@@ -11,11 +11,13 @@ import { within, waitFor, userEvent, expect } from 'storybook/test';
 import { attrString } from '@arpadroid/tools';
 import { testParams } from '@arpadroid/module/storybook/helper';
 import { playSetup, renderItemTemplate } from '../listManager/stories/listManager.stories.util.js';
+import { Static as ListStory } from '../listManager/stories/listManager.stories.js';
 
 const html = String.raw;
 
 /** @type {Meta} */
 const Default = {
+    ...ListStory,
     title: 'List Manager/Controls/Batch Operations',
     parameters: {
         layout: 'flexColumn'
@@ -24,7 +26,8 @@ const Default = {
         id: 'batch-operations',
         controls: ['multiselect'],
         title: 'Batch Operations',
-        hasResource: true
+        hasResource: true,
+        itemsPerPage: 5
     },
     render: args => {
         return html`
@@ -96,7 +99,7 @@ export const Test = {
             const input = /** @type {HTMLInputElement} */ (toggleAll.input);
             await userEvent.click(input);
             await waitFor(() => {
-                expect(within(formNode).getByText('50 items selected')).toBeInTheDocument();
+                expect(within(formNode).getByText('5 items selected')).toBeInTheDocument();
             });
         });
 

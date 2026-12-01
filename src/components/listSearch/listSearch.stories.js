@@ -18,12 +18,11 @@ const Default = {
         layout: 'flexColumn'
     },
     args: {
-        ...ListStory.args,
         controls: ['search', 'filters'],
         id: 'list-search',
-        title: null,
         hasInfo: true,
         hasSelection: false,
+        hasResource: true,
         searchPlaceholder: 'List Search',
         itemsPerPage: 5
     },

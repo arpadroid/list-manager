@@ -31,15 +31,6 @@
         margin-top: 0.5rem;
     }
 
-    .listItem__content {
-        .truncateText__miniButton {
-            --size: 2.5rem;
-
-            margin-right: var(--list-control-gap);
-            margin-bottom: var(--list-control-gap);
-        }
-    }
-
     @container list-item-container (max-width: 400px) {
         .listItem__main {
             --listItem-image-gap: 0.5rem;

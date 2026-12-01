@@ -8,11 +8,13 @@
 import { attrString } from '@arpadroid/tools';
 import { userEvent, within, waitFor, expect } from 'storybook/test';
 import { playSetup, renderSimple } from '../listManager/stories/listManager.stories.util.js';
+import { Static as ListStory } from '../listManager/stories/listManager.stories.js';
 
 const html = String.raw;
 
 /** @type {Meta} */
 const Default = {
+    ...ListStory,
     title: 'List Manager/Controls/Views',
     args: {
         hasResource: true,
@@ -179,9 +181,7 @@ export const CustomView = {
                 <template
                     template-type="list-item"
                     template-mode="append"
-                    truncate-content="90"
                     image="{portraitURL}"
-                    truncate-button
                 >
                     <arpa-zone name="tags">
                         <tag-item icon="calendar_month">{date}</tag-item>
@@ -211,7 +211,13 @@ export const CustomView = {
                                 </arpa-node>
                                 {subtitle}{nav}
                             </div>
-                            <arpa-node name="content" class="listItem__customView__body" is-content></arpa-node>
+                            <arpa-node
+                                tag="truncate-text"
+                                name="content"
+                                max-lines="4"
+                                class="listItem__customView__body"
+                                is-content
+                            ></arpa-node>
 
                             <p class="custom-text">custom text</p>
 
@@ -233,6 +239,7 @@ export const CustomView = {
                     overflow: visible;
                     margin: 1rem 0;
                     width: 100%;
+                    min-width: 100%;
 
                     .listItem__content {
                         display: block;
@@ -250,6 +257,7 @@ export const CustomView = {
                         flex: none;
                         display: block;
                         max-width: 100%;
+                        width: 100%;
                     }
 
                     .listItem__customView__body {
