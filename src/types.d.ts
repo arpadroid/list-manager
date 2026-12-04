@@ -10,7 +10,7 @@ export { ListViewsConfigType, ListViewConfigType } from './components/listViews/
 
 export { ListSortConfigType } from './components/listSort/listSort.types';
 
-export { MultiSelectConfigType } from './components/multiSelect/multiSelect.types';
+export { BatchOperationsConfigType } from './components/batchOperations/batchOperations.types';
 
 export { ListManagerItemConfigType } from './components/listManagerItem/listManagerItem.types';
 

@@ -117,8 +117,8 @@ class ListControls extends ArpaElement {
         ></list-sort>`;
     }
 
-    renderMultiselect() {
-        return html`<list-multi-select></list-multi-select>`;
+    renderBatchOperations() {
+        return html`<batch-operations></batch-operations>`;
     }
 
     renderViews() {
@@ -139,7 +139,7 @@ class ListControls extends ArpaElement {
         this.search = this.querySelector('list-search');
         /** @type {ListViews | null} */
         this.views = this.querySelector('list-views');
-        this.multiSelect = this.querySelector('list-multi-select');
+        this.batchOperations = this.querySelector('batch-operations');
         return true;
     }
 }

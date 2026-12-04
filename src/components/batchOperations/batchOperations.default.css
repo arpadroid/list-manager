@@ -1,0 +1,14 @@
+batch-operations:only-child {
+    margin-left: auto;
+}
+
+.batchOperations__form {
+    min-width: 20rem;
+
+ 
+}
+
+.batchOperations__combo.batchOperations__combo.batchOperations__combo {
+    max-height: none;
+    margin-top: 0.5rem;
+}

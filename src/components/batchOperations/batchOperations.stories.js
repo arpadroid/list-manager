@@ -10,7 +10,7 @@
 import { within, waitFor, userEvent, expect } from 'storybook/test';
 import { attrString } from '@arpadroid/tools';
 import { testParams } from '@arpadroid/module/storybook/helper';
-import { playSetup, renderItemTemplate } from '../listManager/stories/listManager.stories.util.js';
+import { playSetup } from '../listManager/stories/listManager.stories.util.js';
 import { Static as ListStory } from '../listManager/stories/listManager.stories.js';
 
 const html = String.raw;
@@ -24,7 +24,8 @@ const Default = {
     },
     args: {
         id: 'batch-operations',
-        controls: ['multiselect'],
+        controls: ['batchOperations'],
+        hasInfo: true,
         title: 'Batch Operations',
         hasResource: true,
         itemsPerPage: 5
@@ -39,14 +40,22 @@ const Default = {
                         </delete-dialog>
                     </select-option>
                 </arpa-zone>
-                ${renderItemTemplate()}
+                <template template-type="list-item" template-mode="append" truncate-lines="4" image="{portraitURL}">
+                    <arpa-zone name="content">{legacy}</arpa-zone>
+                </template>
             </list-manager>
         `;
     }
 };
 
 /** @type {Story} */
-export const Render = Default;
+export const Render = {
+    play: async ({ canvasElement }) => {
+        // console.log(updateValue);
+        const { listNode } = await playSetup(canvasElement);
+        await listNode?.onRendered({ patient: true });
+    }
+};
 
 /** @type {Story} */
 export const Test = {
@@ -62,7 +71,8 @@ export const Test = {
         const button = canvas.getByRole('button', { name: /Batch Operations/i });
         const iconMenu = /** @type {IconMenu} */ (button.closest('icon-menu'));
         const combo = /** @type {HTMLElement} */ (iconMenu.nodes.nav);
-        const formNode = /** @type {HTMLFormElement} */ (combo.querySelector('arpa-form'));
+        const form = /** @type {HTMLFormElement} */ (combo.querySelector('arpa-form'));
+        const selectionFilter = form.getField('selectionFilter');
 
         const getItemCheckbox = () => canvasElement.querySelector('.listItem__checkbox');
 
@@ -73,10 +83,25 @@ export const Test = {
             await waitFor(() => {
                 expect(within(combo).getByText('Batch operations')).toBeInTheDocument();
                 expect(canvas.getAllByText('No items selected')).toHaveLength(1);
-                expect(canvas.getByText('Select all')).toBeInTheDocument();
-                expect(canvas.getByText('Show selected only')).toBeInTheDocument();
+                expect(canvas.getByText('Toggle all')).toBeInTheDocument();
+                expect(canvas.queryAllByText('Show all items', { exact: false })).toHaveLength(2);
             });
         });
+
+        await step('Opens selection filter and selects "show selected only"', async () => {
+            await userEvent.click(selectionFilter.input);
+            await userEvent.click(within(combo).getByText('Show selected only'));
+        });
+
+        await step('Shows no items found and clicks on clear filters button', async () => {
+            await waitFor(() => {
+                expect(canvas.getByText(/No items found/i)).toBeInTheDocument();
+                expect(canvas.getByText(/Clear active filters/i)).toBeInTheDocument();
+            });
+            await userEvent.click(canvas.getByRole('button', { name: /Clear active filters/i }));
+        });
+
+        // await step('')
 
         await step('Checks an item checkbox and verifies the selected item count.', async () => {
             await waitFor(() => {
@@ -95,11 +120,11 @@ export const Test = {
 
             await userEvent.click(filtersMenu);
 
-            const toggleAll = /** @type {Field} */ (formNode.getField('toggleAll'));
+            const toggleAll = /** @type {Field} */ (form.getField('toggleAll'));
             const input = /** @type {HTMLInputElement} */ (toggleAll.input);
             await userEvent.click(input);
             await waitFor(() => {
-                expect(within(formNode).getByText('5 items selected')).toBeInTheDocument();
+                expect(within(form).getByText(`${listNode?.getItemCount()} items selected`)).toBeInTheDocument();
             });
         });
 
@@ -109,7 +134,7 @@ export const Test = {
 
         await step('Clicks on "Delete" and verifies the dialog.', async () => {
             const options = /** @type {HTMLElement} */ (
-                canvasElement.querySelector('.listMultiSelect__combo select-options')
+                canvasElement.querySelector('.batchOperations__combo select-options')
             );
             const button = /** @type {HTMLButtonElement} */ (options?.querySelector('button'));
             await userEvent.click(button);

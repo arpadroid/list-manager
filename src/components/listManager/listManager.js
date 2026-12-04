@@ -32,7 +32,7 @@ class ListManager extends List {
         /** @type {ListManagerConfigType} */
         const conf = {
             className: 'arpaList',
-            controls: ['search', 'sort', 'views', 'multiselect', 'filters'],
+            controls: ['search', 'sort', 'views', 'batchOperations', 'filters'],
             controlsComponent: 'list-controls',
             hasControls: undefined,
             hasInfo: false,

@@ -1,0 +1,14 @@
+{
+    "batchOperations": {
+        "txtNoItemsSelected": "No items selected",
+        "txtItemsSelected": "{count} items selected",
+        "txtSelections": "Selections",
+        "txtSelectAll": "Toggle all",
+        "txtShowSelectedOnly": "Show selected only",
+        "txtBatchOperations": "Batch operations",
+        "txtSelectAction": "Select an action",
+        "txtShowAllItems": "Show all items",
+        "txtFilterDeselected": "Show deselected only",
+        "txtFilterSelected": "Show selected only"
+    }
+}

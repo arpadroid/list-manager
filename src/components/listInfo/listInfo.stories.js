@@ -63,7 +63,7 @@ export const Test = {
         });
 
         await step('Clicks on the next page button and verifies the list info', async () => {
-            const nextBtn = canvas.getByLabelText(/Next page/i);
+            const nextBtn =  await waitFor(() => canvas.getByLabelText(/Next page/i));
             await userEvent.click(nextBtn, { delay: 50});
             await waitFor(() => {
                 const listInfo = canvasElement.querySelector(listInfoClass);

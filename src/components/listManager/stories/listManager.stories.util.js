@@ -34,7 +34,7 @@ export async function playSetup(canvasElement, options) {
     }
 
     listNode.id && initList && (await initializeList(listNode?.id, items));
-    await listItem?.onRendered();
+    await listItem?.onRendered({ patient: true });
     return { canvas, listNode, listItem, listResource };
 }
 

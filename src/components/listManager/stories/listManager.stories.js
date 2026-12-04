@@ -73,7 +73,7 @@ const ListManagerStory = {
         hasMessages: true,
         hasInfo: true,
         hasResource: true,
-        controls: ['search', 'sort', 'views', 'multiselect', 'filters'],
+        controls: ['search', 'sort', 'views', 'batchOperations', 'filters'],
         views: ['grid', 'list', 'list-compact', 'grid-compact'],
         itemsPerPage: 10
     },
@@ -331,7 +331,7 @@ export const ApiDriven = {
     parameters: testParams,
     args: {
         id: 'api-driven-list',
-        controls: ['search', 'sort', 'views', 'multiselect', 'filters'],
+        controls: ['search', 'sort', 'views', 'batchOperations', 'filters'],
         views: ['grid', 'list', 'list-compact', 'grid-compact'],
         url: 'api/gallery/item/get-items',
         paramNamespace: 'galleryList-',

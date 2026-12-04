@@ -9,6 +9,7 @@
 
     &:has(.listItem__image) {
         > .listItem__main > .listItem__contentWrapper {
+            gap: 1rem;
             padding-top: 1.5rem;
             padding-bottom: 1.5rem;
         }

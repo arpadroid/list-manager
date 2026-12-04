@@ -63,7 +63,7 @@ class ListManagerItem extends ListItem {
         this.viewsFilter = this.listResource?.filters?.views;
 
         const id = this.getId();
-        if (typeof this.list?.hasControl === 'function' && this.list?.hasControl('multiselect')) {
+        if (typeof this.list?.hasControl === 'function' && this.list?.hasControl('batchOperations')) {
             this.listResource?.on(`item_selected_${id}`, this._onSelected, this._unsubscribes);
             this.listResource?.on(`item_deselected_${id}`, this._onDeselected, this._unsubscribes);
         }
@@ -83,7 +83,9 @@ class ListManagerItem extends ListItem {
 
     hasSelection() {
         return Boolean(
-            this.list?.hasControl('multiselect') || this.listResource?.hasSelection() || this.hasProp('hasSelection')
+            this.list?.hasControl('batchOperations') ||
+                this.listResource?.hasSelection() ||
+                this.hasProp('hasSelection')
         );
     }
 
