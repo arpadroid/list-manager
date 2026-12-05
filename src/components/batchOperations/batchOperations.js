@@ -1,5 +1,6 @@
 /**
  * @typedef {import('@arpadroid/forms').FormComponent} FormComponent
+ * @typedef {import('@arpadroid/forms').SelectCombo} SelectCombo
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
  * @typedef {import('../listManager/listManager.js').default} ListManager
@@ -36,7 +37,11 @@ class BatchOperations extends ArpaElement {
     async $initializeProperties() {
         await super.$initializeProperties();
         this.resource?.on('selection_change', () => {
-            this.updateItems();
+            if (['selected', 'deselected'].includes(String(this.selectionFilter?.getValue()))) {
+                setTimeout(() => {
+                    this.updateItems();
+                }, 100);
+            }
             this.update();
         });
 
@@ -48,12 +53,18 @@ class BatchOperations extends ArpaElement {
         this.selectionFilter = this.resource?.addFilter('selectionFilter', {
             isRequestFilter: true,
             defaultValue: 'all',
-            canClear: true,
+            allowClear: true,
             filter: (item, value) => {
                 if (value === 'all') return true;
                 const isSelected = this.resource?.isSelected(item);
                 return Boolean(value === 'selected' ? isSelected : !isSelected);
             }
+        });
+
+        this.selectionFilter?.on('value', value => {
+            if (!value) return;
+            const field = this.form?.getField('selectionFilter');
+            field?.setValue(value);
         });
     }
 
@@ -134,6 +145,7 @@ class BatchOperations extends ArpaElement {
                         icon="layers"
                         option-component="batch-operation"
                         options-zone="batchOperations"
+                        $on-change="{onActionChange}"
                     ></select-combo>
                 </arpa-form>
             </arpa-zone>
@@ -152,6 +164,7 @@ class BatchOperations extends ArpaElement {
         await this.menu.onRendered();
         this.form = /** @type {FormComponent} */ (this.menu?.querySelector('arpa-form'));
         this.messages = this.form?.querySelector('arpa-messages');
+        this.actionsField = /** @type {SelectCombo} */ (this.form?.getField('actions'));
         return true;
     }
 
@@ -185,18 +198,19 @@ class BatchOperations extends ArpaElement {
 
     updateItems() {
         const items = this.resource?._getItems() || [];
-        if (items?.length > 0) {
-            this.resource?.signal('items', items, {
-                hasItemsTransition: false,
-                useBatcher: false
-            });
-        }
+        this.resource?.signal('items', items, {
+            hasItemsTransition: false,
+            useBatcher: false
+        });
     }
 
     updateDisabledState() {
         const items = this.resource?.getSelectedItems();
-        const fn = items?.length ? 'enable' : 'disable';
-        this.form?.getField('actions')?.[fn]();
+        if (items.length) {
+            this.actionsField?.enable();
+        } else {
+            this.actionsField?.disable();
+        }
     }
 
     async updateMessage() {
@@ -205,6 +219,14 @@ class BatchOperations extends ArpaElement {
         );
         const tooltip = this.getTooltip();
         msgNode?.setContent(tooltip);
+    }
+
+    /**
+     * @param {string} value
+     */
+    onActionChange(value) {
+        this.list?.signal?.('batchOperation', { value, items: this.resource?.getSelectedItems() });
+        this.menu?.close();
     }
 
     // #endregion

@@ -7,7 +7,7 @@
  * @typedef {import('@storybook/web-components-vite').StoryObj<ListManagerConfigType>} Story
  */
 
-import { within, waitFor, userEvent, expect } from 'storybook/test';
+import { within, waitFor, userEvent, expect, fn } from 'storybook/test';
 import { attrString } from '@arpadroid/tools';
 import { testParams } from '@arpadroid/module/storybook/helper';
 import { playSetup } from '../listManager/stories/listManager.stories.util.js';
@@ -93,14 +93,6 @@ export const Test = {
             await userEvent.click(within(combo).getByText('Show selected only'));
         });
 
-        await step('Shows no items found and clicks on clear filters button', async () => {
-            await waitFor(() => {
-                expect(canvas.getByText(/No items found/i)).toBeInTheDocument();
-                expect(canvas.getByText(/Clear active filters/i)).toBeInTheDocument();
-            });
-            await userEvent.click(canvas.getByRole('button', { name: /Clear active filters/i }));
-        });
-
         // await step('')
 
         await step('Checks an item checkbox and verifies the selected item count.', async () => {
@@ -126,10 +118,37 @@ export const Test = {
             await waitFor(() => {
                 expect(within(form).getByText(`${listNode?.getItemCount()} items selected`)).toBeInTheDocument();
             });
+
+            await userEvent.click(input);
+            await waitFor(() => {
+                expect(within(form).getByText('No items selected')).toBeInTheDocument();
+                expect(canvas.getByRole('button', { name: /Clear active filters/i })).toBeInTheDocument();
+            });
+
+            await userEvent.click(canvas.getByRole('button', { name: /Clear active filters/i }), { delay: 100 });
         });
 
-        await step('Clicks on "Select an action" and verifies the dropdown menu.', async () => {
+        await step('Selects the first two items', async () => {
+            const listItems = canvasElement.querySelectorAll('list-manager-item');
+            for (let i = 0; i < 2; i++) {
+                const checkbox = await waitFor(() => listItems[i].querySelector('input[type="checkbox"]'));
+                checkbox && (await userEvent.click(checkbox));
+            }
+        });
+
+        await step('Reopens the menu and opens the batch operations dropdown', async () => {
+            await userEvent.click(canvas.getByRole('button', { name: /Batch Operations/i }));
             await userEvent.click(canvas.getByText('Select an action'));
+        });
+
+        await step('Clicks on "Select an action", presses delete and calls callback', async () => {
+            const onBatchOperation = fn();
+            listNode?.on?.('batchOperation', onBatchOperation);
+            const deleteBtn = within(form.getField('actions')).getByRole('button', { name: /Delete/i });
+            await userEvent.click(deleteBtn);
+            await waitFor(() => {
+                expect(onBatchOperation).toHaveBeenCalledOnce();
+            });
         });
 
         await step('Clicks on "Delete" and verifies the dialog.', async () => {
@@ -137,9 +156,10 @@ export const Test = {
                 canvasElement.querySelector('.batchOperations__combo select-options')
             );
             const button = /** @type {HTMLButtonElement} */ (options?.querySelector('button'));
+
             await userEvent.click(button);
+            const dialog = /** @type {HTMLElement} */ (await waitFor(() => document.querySelector('delete-dialog')));
             await waitFor(() => {
-                const dialog = /** @type {HTMLElement} */ (document.querySelector('delete-dialog'));
                 expect(dialog).toBeInTheDocument();
                 expect(within(dialog).getByText('Delete items')).toBeInTheDocument();
             });

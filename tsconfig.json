@@ -5,7 +5,7 @@
         "moduleResolution": "bundler",
         "outDir": "./.tmp/.types",
         "skipLibCheck": false,
-        "preserveSymlinks": true
+        "preserveSymlinks": false
     },
     "include": ["src/**/*", "src/mockData/**/*.json"],
     "exclude": ["node_modules", "dist"]

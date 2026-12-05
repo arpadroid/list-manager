@@ -6,12 +6,12 @@
  * @typedef {import('../listSort/listSort.js').default} ListSort
  */
 
-import { List } from '@arpadroid/lists';
-import { defineCustomElement } from '@arpadroid/tools';
-import { getArpaElementWithTag } from '@arpadroid/ui';
-import ListControls from '../listControls/listControls.js';
-import { ucFirst, mergeObjects, editURL } from '@arpadroid/tools';
+import { defineCustomElement, ucFirst, mergeObjects, editURL } from '@arpadroid/tools';
+import { dummySignal, dummyListener, observerMixin } from '@arpadroid/tools';
 import { getService } from '@arpadroid/context';
+import { getArpaElementWithTag } from '@arpadroid/ui';
+import { List } from '@arpadroid/lists';
+import ListControls from '../listControls/listControls.js';
 import ListManagerItem from '../listManagerItem/listManagerItem.js';
 
 const html = String.raw;
@@ -56,6 +56,9 @@ class ListManager extends List {
     }
 
     $initialize() {
+        this.signal = dummySignal;
+        this.on = dummyListener;
+        observerMixin(this);
         super.$initialize();
         const filterValue = this.getViewFilter()?.getValue();
         if (filterValue && typeof filterValue === 'string') {
