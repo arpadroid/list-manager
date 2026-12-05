@@ -4,6 +4,7 @@
  * @typedef {import('../listSearch/listSearch').default} ListSearch
  * @typedef {import('../listViews/listViews').default} ListViews
  * @typedef {import('@arpadroid/ui').ArpaNode} ArpaNode
+ * @typedef {import('@arpadroid/resources').ListResource} ListResource
  */
 import { ArpaElement, getArpaElementMatch } from '@arpadroid/ui';
 import { mergeObjects, attrString, ucFirst, camelToDashed, defineCustomElement, $map } from '@arpadroid/tools';
@@ -32,6 +33,7 @@ class ListControls extends ArpaElement {
      */
     async $initializeProperties() {
         this.list = this.getList();
+        /** @type {ListResource | undefined} */
         this.listResource = this.list?.listResource;
         await super.$initializeProperties();
         return true;

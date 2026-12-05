@@ -31,6 +31,7 @@ class ListFilters extends ArpaElement {
         this.list = /** @type {ListManager | null} */ (
             getArpaElementMatch(this, el => el.classList.contains('arpaList') || el.classList.contains('gallery'))
         );
+        /** @type {import('@arpadroid/services').Router | undefined} */
         this.router = this.list?.getRouter();
         this.listResource = this.list?.listResource;
         this.pageFilter = this.listResource?.pageFilter;

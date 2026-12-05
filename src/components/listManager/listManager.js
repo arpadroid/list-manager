@@ -2,6 +2,7 @@
  * @typedef {import('./listManager.types.js').ListManagerConfigType} ListManagerConfigType
  * @typedef {import('@arpadroid/messages').Messages} Messages
  * @typedef {import('@arpadroid/services').Router} Router
+ * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  * @typedef {import('@arpadroid/forms').FieldOptionConfigType} FieldOptionConfigType
  * @typedef {import('../listSort/listSort.js').default} ListSort
  */
@@ -314,6 +315,10 @@ class ListManager extends List {
         this.setAttribute('view', view);
     }
 
+    /**
+     * Returns the active view filter.
+     * @returns {ListFilter | undefined}
+     */
     getViewFilter() {
         return this.listResource?.getViewFilter({
             defaultValue: this.getProp('view') ?? 'list'
