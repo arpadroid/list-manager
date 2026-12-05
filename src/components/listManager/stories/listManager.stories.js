@@ -145,7 +145,9 @@ export const Static = {
     play: async ({ canvasElement, canvas, step, args }) => {
         await playSetup(canvasElement);
         await step('Renders the list manager with the expected title', async () => {
-            args.title && expect(canvas.getByText(args.title)).toBeInTheDocument();
+            await waitFor(() => {
+                args.title && expect(canvas.getByText(args.title)).toBeInTheDocument();
+            });
         });
     }
 };
