@@ -94,7 +94,7 @@ class ListSort extends ArpaElement {
                 param-value="${sortDir}"
                 param-clear="${this.list?.getParamName('page')}"
                 icon="{getSortDirIcon()}"
-                label="{i18n:lblSortOrder}"
+                label="{lblSortOrder}"
                 tooltip="{getSortDirTooltip()}"
                 tooltip-position="bottom-right"
                 use-router
