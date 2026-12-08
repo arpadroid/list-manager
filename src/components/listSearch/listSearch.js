@@ -114,7 +114,7 @@ class ListSearch extends ArpaElement {
             });
         }
         this.searchField?.setValue(this.searchFilter.getValue());
-        this.searchFilter.on('value', value => this.searchField?.setValue(value));
+        this.searchFilter.on('change', value => this.searchField?.setValue(value));
         return true;
     }
 

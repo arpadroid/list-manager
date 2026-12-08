@@ -78,6 +78,10 @@ class ListControls extends ArpaElement {
         );
     }
 
+    getComponents() {
+        return Object.values(this.nodes);
+    }
+
     /**
      * Determines whether the control should be rendered.
      * @param {{ name: string , arpaNode: ArpaNode}} param
@@ -133,16 +137,6 @@ class ListControls extends ArpaElement {
 
     renderFilters() {
         return html`<list-filters></list-filters>`;
-    }
-
-    async $onConnected() {
-        await super.$onConnected();
-        /** @type {ListSearch | null} */
-        this.search = this.querySelector('list-search');
-        /** @type {ListViews | null} */
-        this.views = this.querySelector('list-views');
-        this.batchOperations = this.querySelector('batch-operations');
-        return true;
     }
 }
 

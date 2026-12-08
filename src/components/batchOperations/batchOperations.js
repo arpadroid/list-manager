@@ -61,7 +61,7 @@ class BatchOperations extends ArpaElement {
             }
         });
 
-        this.selectionFilter?.on('value', value => {
+        this.selectionFilter?.on('change', value => {
             if (!value) return;
             const field = this.form?.getField('selectionFilter');
             field?.setValue(value);

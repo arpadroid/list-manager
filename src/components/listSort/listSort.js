@@ -44,11 +44,11 @@ class ListSort extends ArpaElement {
 
         /** @type {ListFilter} */
         this.sortDirFilter = this.listResource?.getSortDirFilter();
-        this.sortDirFilter?.on('value', dir => this.updateSortLink(dir));
+        this.sortDirFilter?.on('change', dir => this.updateSortLink(dir));
 
         /** @type {ListFilter} */
         this.sortFilter = this.listResource?.getSortFilter();
-        this.sortFilter?.on('value', val => this.updateSortByMenu(val));
+        this.sortFilter?.on('change', val => this.updateSortByMenu(val));
 
         return true;
     }

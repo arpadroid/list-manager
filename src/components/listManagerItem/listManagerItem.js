@@ -195,7 +195,7 @@ class ListManagerItem extends ListItem {
         /** @type {string} */
         this.setProp('view', val);
         // Reused nodes are unsubscribed when removed, so resubscribe and catch up on missed view changes.
-        this.viewsFilter?.on('value', this._onViewChange, this._unsubscribes);
+        this.viewsFilter?.on('change', this._onViewChange, this._unsubscribes);
         this._hasRendered && this._renderedView !== this.getView() && this.reRender();
     }
 
