@@ -164,7 +164,7 @@ export const Test = {
         hasResource: true
     },
     play: async ({ canvasElement, canvas, step }) => {
-        const DELAY = 30;
+        const DELAY = 50;
         const { listNode } = await playSetup(canvasElement);
         await listNode?.setView('list');
         await listNode?.onRendered();

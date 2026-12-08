@@ -107,9 +107,9 @@ class ListSort extends ArpaElement {
         await super.$initializeNodes();
         await this.waitForArpaNodes();
         this.sortByMenu = /** @type {IconMenu | null} */ (this.nodes.sortByMenu);
-        await this.sortByMenu?.onRendered();
+        await this.sortByMenu?.onRendered?.();
         this.sortNav = this.sortByMenu?.navigation;
-        this.sortNav?.onRendered({ patient: true }).then(() => {
+        this.sortNav?.onRendered?.({ patient: true }).then(() => {
             const paramValue = this.sortNav?.querySelector('[default]')?.getAttribute('param-value');
             if (paramValue) {
                 this.sortFilter?.setDefaultValue(paramValue);
