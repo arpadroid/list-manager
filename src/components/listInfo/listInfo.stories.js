@@ -76,7 +76,7 @@ export const Test = {
         await step('Searches for non-existing term and shows no results message.', async () => {
             const input = canvas.getByRole('searchbox');
             const form = /** @type {FormComponent} */ (input.closest('arpa-form'));
-            form?._config && (form._config.debounce = false);
+            form?._config && (form._config.debounce = 0);
             await userEvent.clear(input);
             await userEvent.type(input, 'Some search term');
             await userEvent.keyboard('{Enter}');
@@ -89,7 +89,7 @@ export const Test = {
         await step('Searches for "Leon" and expects 1 result to be produced with appropriate message.', async () => {
             const input = canvas.getByRole('searchbox');
             const form = /** @type {FormComponent} */ (input.closest('arpa-form'));
-            form?._config && (form._config.debounce = false);
+            form?._config && (form._config.debounce = 0);
             await userEvent.clear(input);
             await userEvent.type(input, 'Leon');
             await userEvent.keyboard('{Enter}');

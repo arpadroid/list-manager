@@ -38,11 +38,11 @@ class ListSearch extends ArpaElement {
         this.list = /** @type {ListManager | null} */ (
             getArpaElementMatch(this, element => element.classList.contains('arpaList'))
         );
-        /** @type {Router} */
+        /** @type {Router | undefined} */
         this.router = this.list?.getRouter();
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.listResource = this.list?.listResource;
-        /** @type {ListFilter} searchFilter */
+        /** @type {ListFilter | undefined} searchFilter */
         this.searchFilter = this?.listResource?.getSearchFilter();
         this.urlParam = this.searchFilter?.getUrlName();
         return true;

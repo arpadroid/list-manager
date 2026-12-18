@@ -48,7 +48,7 @@ export const Test = {
         const field = /** @type {SearchField} */ (input.closest('search-field'));
         await field.promise;
         const form = /** @type {import('@arpadroid/forms').FormComponent} */ (input.closest('arpa-form'));
-        form?._config && (form._config.debounce = false);
+        form?._config && (form._config.debounce = 0);
         input.value = '';
 
         await step('Renders the search', async () => {

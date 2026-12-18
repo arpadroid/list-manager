@@ -35,10 +35,10 @@ class ListInfo extends ArpaElement {
         await super.$initializeProperties();
         /** @type {ListManager | null} */
         this.list = ListManager.getList(this);
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.listResource = this.list?.listResource;
         this.listResource?.on('items', () => this.reRender());
-        /** @type {ListFilter} */
+        /** @type {ListFilter | undefined} */
         this.searchFilter = this.listResource?.getSearchFilter();
         return true;
     }

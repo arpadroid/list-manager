@@ -58,9 +58,9 @@ class ListViews extends ArpaElement {
         super._preRender();
         /** @type {ListManager | null} */
         this.list = ListManager.getList(this);
-        /** @type {Router} */
+        /** @type {Router | undefined} */
         this.router = this.list?.getRouter();
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.listResource = this.list?.listResource;
         this._initializeViewFilter();
         this.router?.on('route_changed', () => this.initializeView());

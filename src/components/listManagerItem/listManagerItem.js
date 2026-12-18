@@ -59,7 +59,7 @@ class ListManagerItem extends ListItem {
         await super.$initializeProperties();
         this.grabList();
 
-        /** @type {ListFilter} */
+        /** @type {ListFilter | undefined} */
         this.viewsFilter = this.listResource?.filters?.views;
 
         const id = this.getId();

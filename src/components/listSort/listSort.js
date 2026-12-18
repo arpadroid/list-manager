@@ -36,17 +36,17 @@ class ListSort extends ArpaElement {
         /** @type {ListManager | null} */
         this.list = ListManager.getList(this);
 
-        /** @type {Router} */
+        /** @type {Router | undefined} */
         this.router = this.list?.getRouter();
 
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.listResource = this.list?.listResource;
 
-        /** @type {ListFilter} */
+        /** @type {ListFilter | undefined} */
         this.sortDirFilter = this.listResource?.getSortDirFilter();
         this.sortDirFilter?.on('change', dir => this.updateSortLink(dir));
 
-        /** @type {ListFilter} */
+        /** @type {ListFilter | undefined} */
         this.sortFilter = this.listResource?.getSortFilter();
         this.sortFilter?.on('change', val => this.updateSortByMenu(val));
 
