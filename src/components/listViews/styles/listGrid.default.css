@@ -2,7 +2,7 @@
     --listView-grid-item-size: 15rem;
     --listView-grid-gap: 1rem;
     --listItem-border-radius: 0.5rem;
-    --listItem-max-width: 24rem;
+    --listItem-max-width: 30rem;
 }
 
 .arpaList[view='grid'],
