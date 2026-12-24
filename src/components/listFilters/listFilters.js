@@ -1,6 +1,7 @@
 /**
  * @typedef {import('../listManager/listManager.js').default} ListManager
  * @typedef {import('./listFilters.types').ListFiltersConfigType} ListFiltersConfigType
+ * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/forms').FormComponent} FormComponent
  * @typedef {import('@arpadroid/forms').SelectCombo} SelectCombo
@@ -33,8 +34,11 @@ class ListFilters extends ArpaElement {
         );
         /** @type {import('@arpadroid/services').Router | undefined} */
         this.router = this.list?.getRouter();
+        /** @type {ListResource | undefined} */
         this.listResource = this.list?.listResource;
+        /** @type {ListFilter | undefined} */
         this.pageFilter = this.listResource?.pageFilter;
+        /** @type {ListFilter | undefined} */
         this.perPageFilter = this.listResource?.perPageFilter;
         return true;
     }
@@ -60,7 +64,7 @@ class ListFilters extends ArpaElement {
         return html`<icon-menu
             icon="{icon}"
             tooltip="{getLabel()}"
-            tooltip-position="bottom-right"
+            tooltip-position="bottom"
             menu-position="bottom-right"
             button-aria="{getLabel()}"
             nav-class="listFilters__nav"

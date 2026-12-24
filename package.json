@@ -3,6 +3,7 @@
     "version": "0.0.1",
     "description": "A library of web components for building complex CMS-like list user interfaces, featuring search, pagination, predefined and customized views, filters and many other features.",
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./dist/arpadroid-list-manager.js"
@@ -42,16 +43,16 @@
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
-        "@arpadroid/context": "file:../context",
+        "@arpadroid/context": "^0.0.3",
         "@arpadroid/forms": "file:../forms",
-        "@arpadroid/i18n": "file:../i18n",
-        "@arpadroid/lists": "file:../lists",
-        "@arpadroid/messages": "file:../messages",
+        "@arpadroid/i18n": "^1.0.6",
+        "@arpadroid/lists": "^0.0.1",
+        "@arpadroid/messages": "^1.0.0",
         "@arpadroid/module": "file:../module",
         "@arpadroid/navigation": "file:../navigation",
-        "@arpadroid/resources": "file:../resources",
-        "@arpadroid/services": "file:../services",
-        "@arpadroid/tools": "file:../tools",
-        "@arpadroid/ui": "file:../ui"
+        "@arpadroid/resources": "^0.0.2",
+        "@arpadroid/services": "^0.0.1",
+        "@arpadroid/tools": "^0.1.0",
+        "@arpadroid/ui": "^0.0.2"
     }
 }
