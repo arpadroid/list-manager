@@ -40,19 +40,31 @@
     },
     "homepage": "https://github.com/arpadroid/list-manager#readme",
     "devDependencies": {
+        "@arpadroid/context": "^0.0.3",
+        "@arpadroid/forms": "file:../forms",
+        "@arpadroid/i18n": "^1.0.8",
+        "@arpadroid/lists": "^0.0.1",
+        "@arpadroid/messages": "^1.0.0",
+        "@arpadroid/module": "file:../module",
+        "@arpadroid/navigation": "^0.0.1",
+        "@arpadroid/resources": "^0.0.2",
+        "@arpadroid/services": "^0.0.2",
+        "@arpadroid/signals": "^0.0.2",
+        "@arpadroid/tools": "^0.1.2",
+        "@arpadroid/tools-iso": "^0.0.4",
+        "@arpadroid/ui": "^0.0.2",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
         "@arpadroid/context": "^0.0.3",
         "@arpadroid/forms": "file:../forms",
-        "@arpadroid/i18n": "^1.0.6",
+        "@arpadroid/i18n": "^1.0.8",
         "@arpadroid/lists": "^0.0.1",
         "@arpadroid/messages": "^1.0.0",
-        "@arpadroid/module": "file:../module",
-        "@arpadroid/navigation": "file:../navigation",
+        "@arpadroid/navigation": "^0.0.1",
         "@arpadroid/resources": "^0.0.2",
-        "@arpadroid/services": "^0.0.1",
-        "@arpadroid/tools": "^0.1.0",
+        "@arpadroid/services": "^0.0.2",
+        "@arpadroid/tools": "^0.1.2",
         "@arpadroid/ui": "^0.0.2"
     }
 }
