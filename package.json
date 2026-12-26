@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/list-manager",
-    "version": "0.0.1",
+    "version": "1.1.0",
     "description": "A library of web components for building complex CMS-like list user interfaces, featuring search, pagination, predefined and customized views, filters and many other features.",
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
@@ -15,7 +15,8 @@
         "demo": "open http://arpadroid.local/list-manager/demo/demo.html && npm run dev",
         "build": "arpadroid-build --minify",
         "clean": "arpadroid-clean",
-        "dev": "arpadroid-build --watch --storybook",
+        "link:projects": "node ../module/scripts/link-projects.mjs",
+        "dev": "npm run link:projects && arpadroid-build --watch --storybook",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
         "initialize": "arpadroid-initialize",
@@ -40,31 +41,34 @@
     },
     "homepage": "https://github.com/arpadroid/list-manager#readme",
     "devDependencies": {
-        "@arpadroid/context": "^0.0.3",
+        "@arpadroid/context": "^1.1.0",
         "@arpadroid/forms": "file:../forms",
-        "@arpadroid/i18n": "^1.0.8",
-        "@arpadroid/lists": "^0.0.1",
-        "@arpadroid/messages": "^1.0.0",
+        "@arpadroid/i18n": "^1.1.0",
+        "@arpadroid/lists": "^1.1.0",
+        "@arpadroid/messages": "^1.1.0",
         "@arpadroid/module": "file:../module",
-        "@arpadroid/navigation": "^0.0.1",
-        "@arpadroid/resources": "^0.0.2",
-        "@arpadroid/services": "^0.0.2",
-        "@arpadroid/signals": "^0.0.2",
-        "@arpadroid/tools": "^0.1.2",
-        "@arpadroid/tools-iso": "^0.0.4",
-        "@arpadroid/ui": "^0.0.2",
+        "@arpadroid/navigation": "^1.1.0",
+        "@arpadroid/resources": "^1.1.0",
+        "@arpadroid/services": "^1.1.0",
+        "@arpadroid/signals": "^1.1.0",
+        "@arpadroid/tools": "^1.1.0",
+        "@arpadroid/tools-iso": "^1.1.0",
+        "@arpadroid/ui": "^1.1.0",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
-        "@arpadroid/context": "^0.0.3",
-        "@arpadroid/forms": "file:../forms",
-        "@arpadroid/i18n": "^1.0.8",
-        "@arpadroid/lists": "^0.0.1",
-        "@arpadroid/messages": "^1.0.0",
-        "@arpadroid/navigation": "^0.0.1",
-        "@arpadroid/resources": "^0.0.2",
-        "@arpadroid/services": "^0.0.2",
-        "@arpadroid/tools": "^0.1.2",
-        "@arpadroid/ui": "^0.0.2"
+        "@arpadroid/context": "^1.1.0",
+        "@arpadroid/forms": "^1.1.0",
+        "@arpadroid/i18n": "^1.1.0",
+        "@arpadroid/lists": "^1.1.0",
+        "@arpadroid/messages": "^1.1.0",
+        "@arpadroid/navigation": "^1.1.0",
+        "@arpadroid/resources": "^1.1.0",
+        "@arpadroid/services": "^1.1.0",
+        "@arpadroid/tools": "^1.1.0",
+        "@arpadroid/ui": "^1.1.0"
+    },
+    "allowScripts": {
+        "file:../../../module": true
     }
 }

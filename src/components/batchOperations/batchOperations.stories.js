@@ -113,14 +113,18 @@ export const Test = {
             await userEvent.click(filtersMenu);
 
             const toggleAll = /** @type {Field} */ (form.getField('toggleAll'));
+            const onChange = fn();
+            toggleAll.on('change', onChange);
             const input = /** @type {HTMLInputElement} */ (toggleAll.input);
-            await userEvent.click(input);
+            await userEvent.click(input, { delay: 100 });
             await waitFor(() => {
+                expect(onChange).toHaveBeenCalledTimes(1);
                 expect(within(form).getByText(`${listNode?.getItemCount()} items selected`)).toBeInTheDocument();
             });
 
             await userEvent.click(input);
             await waitFor(() => {
+                expect(onChange).toHaveBeenCalledTimes(2);
                 expect(within(form).getByText('No items selected')).toBeInTheDocument();
                 expect(canvas.getByRole('button', { name: /Clear active filters/i })).toBeInTheDocument();
             });
