@@ -9,18 +9,45 @@
             "import": "./dist/arpadroid-list-manager.js"
         }
     },
+    "main": "./dist/arpadroid-list-manager.js",
     "types": "./dist/@types/types.compiled.d.ts",
+    "customElements": "./custom-elements.json",
     "type": "module",
+    "sideEffects": true,
+    "files": [
+        "dist/arpadroid-list-manager.js",
+        "dist/@types",
+        "!dist/@types/**/*.js",
+        "!dist/@types/**/*.mjs",
+        "!dist/@types/**/*.test.*",
+        "!dist/@types/**/*.stories.*",
+        "!dist/@types/**/stories",
+        "!dist/@types/mockData",
+        "!dist/@types/themes",
+        "!dist/@types/arpadroid.config.*",
+        "!dist/@types/rollup.config.*",
+        "dist/i18n",
+        "dist/lang",
+        "src/arpadroid.config.js",
+        "src/i18n",
+        "src/lang",
+        "custom-elements.json",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
     "scripts": {
         "demo": "open http://arpadroid.local/list-manager/demo/demo.html && npm run dev",
         "build": "arpadroid-build --minify",
         "clean": "arpadroid-clean",
         "link:projects": "node ../module/scripts/link-projects.mjs",
-        "dev": "npm run link:projects && arpadroid-build --watch --storybook",
+        "dev": "arpadroid-build --watch --storybook",
+        "lint": "arpadroid-lint src",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
         "initialize": "arpadroid-initialize",
-        "check:types": "arpadroid-check-types"
+        "check:types": "arpadroid-check-types",
+        "prepublishOnly": "npm run clean && npm install --dry-run=false && npm run build && npm run check:types && npm run lint && npm test"
     },
     "repository": {
         "type": "git",
@@ -40,6 +67,13 @@
         "url": "https://github.com/arpadroid/list-manager/issues"
     },
     "homepage": "https://github.com/arpadroid/list-manager#readme",
+    "engines": {
+        "node": ">=22.22.0",
+        "npm": ">=10.9.3"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "devDependencies": {
         "@arpadroid/context": "^1.1.0",
         "@arpadroid/forms": "^1.1.0",

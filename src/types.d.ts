@@ -1,5 +1,3 @@
-import '@arpadroid/module/types';
-
 export { ListManagerConfigType } from './components/listManager/listManager.types';
 
 export { ListControlsConfigType } from './components/listControls/listControls.types';
