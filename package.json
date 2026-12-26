@@ -42,18 +42,17 @@
     "homepage": "https://github.com/arpadroid/list-manager#readme",
     "devDependencies": {
         "@arpadroid/context": "^1.1.0",
-        "@arpadroid/forms": "file:../forms",
+        "@arpadroid/forms": "^1.1.0",
         "@arpadroid/i18n": "^1.1.0",
+        "@arpadroid/tools": "^1.1.0",
+        "@arpadroid/ui": "^1.1.0",
         "@arpadroid/lists": "^1.1.0",
         "@arpadroid/messages": "^1.1.0",
-        "@arpadroid/module": "file:../module",
         "@arpadroid/navigation": "^1.1.0",
         "@arpadroid/resources": "^1.1.0",
         "@arpadroid/services": "^1.1.0",
         "@arpadroid/signals": "^1.1.0",
-        "@arpadroid/tools": "^1.1.0",
-        "@arpadroid/tools-iso": "^1.1.0",
-        "@arpadroid/ui": "^1.1.0",
+        "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
@@ -65,6 +64,7 @@
         "@arpadroid/navigation": "^1.1.0",
         "@arpadroid/resources": "^1.1.0",
         "@arpadroid/services": "^1.1.0",
+        "@arpadroid/signals": "^1.1.0",
         "@arpadroid/tools": "^1.1.0",
         "@arpadroid/ui": "^1.1.0"
     },
