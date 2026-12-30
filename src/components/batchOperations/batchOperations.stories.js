@@ -51,9 +51,7 @@ const Default = {
 /** @type {Story} */
 export const Render = {
     play: async ({ canvasElement }) => {
-        // console.log(updateValue);
-        const { listNode } = await playSetup(canvasElement);
-        await listNode?.onRendered({ patient: true });
+        await playSetup(canvasElement);
     }
 };
 
@@ -66,7 +64,8 @@ export const Test = {
     },
     play: async ({ canvasElement, step, canvas }) => {
         const { listNode } = await playSetup(canvasElement);
-        await listNode?.onRendered({ patient: true });
+        await listNode?.onRendered();
+        await listNode?.promise;
 
         const button = canvas.getByRole('button', { name: /Batch Operations/i });
         const iconMenu = /** @type {IconMenu} */ (button.closest('icon-menu'));
@@ -135,7 +134,7 @@ export const Test = {
         await step('Selects the first two items', async () => {
             const listItems = canvasElement.querySelectorAll('list-manager-item');
             for (let i = 0; i < 2; i++) {
-                const checkbox = await waitFor(() => listItems[i].querySelector('input[type="checkbox"]'));
+                const checkbox = await waitFor(() => listItems[i]?.querySelector('input[type="checkbox"]'));
                 checkbox && (await userEvent.click(checkbox));
             }
         });
@@ -148,7 +147,9 @@ export const Test = {
         await step('Clicks on "Select an action", presses delete and calls callback', async () => {
             const onBatchOperation = fn();
             listNode?.on?.('batchOperation', onBatchOperation);
-            const deleteBtn = within(form.getField('actions')).getByRole('button', { name: /Delete/i });
+            const form = /** @type {HTMLFormElement} */ (combo.querySelector('arpa-form'));
+            const actionsField = form.getField('actions');
+            const deleteBtn = within(actionsField).getByRole('button', { name: /Delete/i });
             await userEvent.click(deleteBtn);
             await waitFor(() => {
                 expect(onBatchOperation).toHaveBeenCalledOnce();
