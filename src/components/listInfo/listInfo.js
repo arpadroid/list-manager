@@ -1,7 +1,7 @@
 /**
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
- * @typedef {import('./listInfo.types').ListInfoConfigType} ListInfoConfigType
+ * @typedef {import('./listInfo.types.js').ListInfoConfigType} ListInfoConfigType
  */
 import { ArpaElement } from '@arpadroid/ui';
 import ListManager from '../listManager/listManager.js';

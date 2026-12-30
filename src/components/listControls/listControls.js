@@ -1,8 +1,8 @@
 /**
- * @typedef {import('./listControls.types').ListControlsConfigType} ListControlsConfigType
- * @typedef {import('../listManager/listManager').default} ListManager
- * @typedef {import('../listSearch/listSearch').default} ListSearch
- * @typedef {import('../listViews/listViews').default} ListViews
+ * @typedef {import('./listControls.types.js').ListControlsConfigType} ListControlsConfigType
+ * @typedef {import('../listManager/listManager.js').default} ListManager
+ * @typedef {import('../listSearch/listSearch.js').default} ListSearch
+ * @typedef {import('../listViews/listViews.js').default} ListViews
  * @typedef {import('@arpadroid/ui').ArpaNode} ArpaNode
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  */

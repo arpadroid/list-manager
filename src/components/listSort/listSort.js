@@ -2,7 +2,7 @@
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  * @typedef {import('@arpadroid/services').Router} Router
- * @typedef {import('./listSort.types').ListSortConfigType} ListSortConfigType
+ * @typedef {import('./listSort.types.js').ListSortConfigType} ListSortConfigType
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
  * @typedef {import('@arpadroid/navigation').NavLink} NavLink
  */

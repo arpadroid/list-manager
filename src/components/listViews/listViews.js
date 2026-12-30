@@ -2,8 +2,8 @@
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/services').Router} Router
  * @typedef {import('@arpadroid/navigation').NavLink} NavLink
- * @typedef {import('./listViews.types').ListViewConfigType} ListViewConfigType
- * @typedef {import('./listViews.types').ListViewsConfigType} ListViewsConfigType
+ * @typedef {import('./listViews.types.js').ListViewConfigType} ListViewConfigType
+ * @typedef {import('./listViews.types.js').ListViewsConfigType} ListViewsConfigType
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
  * @typedef {import('@arpadroid/navigation').NavList} NavList
  */

@@ -1,6 +1,6 @@
 /**
  * @typedef {import('../listManager/listManager.js').default} ListManager
- * @typedef {import('./listFilters.types').ListFiltersConfigType} ListFiltersConfigType
+ * @typedef {import('./listFilters.types.js').ListFiltersConfigType} ListFiltersConfigType
  * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/forms').FormComponent} FormComponent

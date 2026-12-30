@@ -1,8 +1,8 @@
 /**
  * @typedef {import('../listManagerItem/listManagerItem.types.js').ListManagerItemConfigType} ListManagerItemConfigType
- * @typedef {import('../listManager/listManager.types').ListManagerConfigType} ListManagerConfigType
+ * @typedef {import('../listManager/listManager.types.js').ListManagerConfigType} ListManagerConfigType
  * @typedef {import('../listManager/listManager.js').default} ListManager
- * @typedef {import('./listSearch.types').ListSearchConfigType} ListSearchConfigType
+ * @typedef {import('./listSearch.types.js').ListSearchConfigType} ListSearchConfigType
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/forms').SearchField} SearchField
  * @typedef {import('@arpadroid/forms').SelectCombo} SelectCombo

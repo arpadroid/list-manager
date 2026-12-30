@@ -296,7 +296,7 @@ export const CustomFilter = {
                 expect(within(itemsContainer).queryByText('Wassily Kandinsky')).not.toBeInTheDocument();
             });
 
-            await userEvent.click(deleteButtons[1], { delay });
+            await userEvent.click(deleteButtons[1], { delay: 200 });
 
             await waitFor(() => {
                 const itemsContainer = /** @type {HTMLElement} */ (listNode?.itemsNode);

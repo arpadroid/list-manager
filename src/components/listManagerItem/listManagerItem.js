@@ -2,8 +2,8 @@
  * @typedef {import('../listManager/listManager.js').default} ListManager
  * @typedef {import('@arpadroid/navigation').NavList} NavList
  * @typedef {import('@arpadroid/lists').ListItemImageSizeType} ListItemImageSizeType
- * @typedef {import('./listManagerItem.types').ListManagerItemConfigType} ListManagerItemConfigType
- * @typedef {import('./listManagerItem.types').ListItemViewConfigType} ListItemViewConfigType
+ * @typedef {import('./listManagerItem.types.js').ListManagerItemConfigType} ListManagerItemConfigType
+ * @typedef {import('./listManagerItem.types.js').ListItemViewConfigType} ListItemViewConfigType
  * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  */
 import { defineCustomElement, dashedToCamel, mergeObjects, attr } from '@arpadroid/tools';
