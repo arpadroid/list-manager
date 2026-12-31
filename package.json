@@ -41,7 +41,7 @@
         "build": "arpadroid-build --minify",
         "clean": "arpadroid-clean",
         "link:projects": "node ../module/scripts/link-projects.mjs",
-        "dev": "arpadroid-build --watch --storybook",
+        "dev": "arpadroid-build --watch --storybook --dev",
         "lint": "arpadroid-lint src",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
