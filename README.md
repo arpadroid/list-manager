@@ -4,9 +4,24 @@
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
-> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/list-manager) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/list-manager/issues)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/list-manager) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/list-manager/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
 
 > Web components for building CMS-like list interfaces with search, sorting, views, filters, pagination, list items, and batch operations.
+
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
+
+- [Features](#-features)
+- [Installation](#installation)
+- [Quick Start](#-quick-start)
+- [API Reference](#-api-reference)
+- [Module Format and Types](#-module-format-and-types)
+- [Development](#-development)
+- [Arpadroid Ecosystem](#-arpadroid-ecosystem)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+</details>
 
 ## ✨ Features
 
@@ -167,17 +182,17 @@ The package exports TypeScript configuration types including `ListManagerConfigT
 
 ### Custom Elements
 
-| Tag | Export |
-| --- | --- |
-| `list-manager` | `ListManager` |
+| Tag                 | Export            |
+| ------------------- | ----------------- |
+| `list-manager`      | `ListManager`     |
 | `list-manager-item` | `ListManagerItem` |
-| `list-controls` | `ListControls` |
-| `list-search` | `ListSearch` |
-| `list-sort` | `ListSort` |
-| `list-views` | `ListViews` |
-| `list-filters` | `ListFilters` |
-| `list-info` | `ListInfo` |
-| `batch-operations` | `BatchOperations` |
+| `list-controls`     | `ListControls`    |
+| `list-search`       | `ListSearch`      |
+| `list-sort`         | `ListSort`        |
+| `list-views`        | `ListViews`       |
+| `list-filters`      | `ListFilters`     |
+| `list-info`         | `ListInfo`        |
+| `batch-operations`  | `BatchOperations` |
 
 ## 🎯 Module Format and Types
 
@@ -209,6 +224,10 @@ This package is part of the [Arpadroid ecosystem](https://github.com/arpadroid):
 - [@arpadroid/forms](https://github.com/arpadroid/forms) - Form components
 - [@arpadroid/context](https://github.com/arpadroid/context) - Context services
 - [@arpadroid/tools](https://github.com/arpadroid/tools) - JavaScript utilities
+
+## 🤝 Contributing
+
+Issues and contribution requests should be submitted through the [repository issue tracker](https://github.com/arpadroid/list-manager/issues).
 
 ## 📄 License
 
