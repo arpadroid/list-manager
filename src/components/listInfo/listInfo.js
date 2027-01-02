@@ -83,7 +83,7 @@ class ListInfo extends ArpaElement {
                 class="listInfo__text"
                 can-render="getQuery() && !hasSearchResults()"
             >
-                <i18n-replace name="result">
+                <i18n-replace token="result">
                     <strong>{getQuery()}</strong>
                 </i18n-replace>
             </arpa-node>
@@ -95,10 +95,10 @@ class ListInfo extends ArpaElement {
                 class="listInfo__text"
                 can-render="getQuery() && hasSearchResults()"
             >
-                <i18n-replace name="resultCount"
+                <i18n-replace token="resultCount"
                     ><span class="listInfo__text--emphasis">${resultTotal}</span>
                 </i18n-replace>
-                <i18n-replace name="result" class="listInfo__text--emphasis"
+                <i18n-replace token="result" class="listInfo__text--emphasis"
                     ><span class="listInfo__text--emphasis">{getQuery()}</span></i18n-replace
                 >
             </arpa-node>
@@ -106,10 +106,10 @@ class ListInfo extends ArpaElement {
             <arpa-node name="allResultsText" tag="span" class="text" can-render="canRenderAllResultsText()">
                 <span class="listInfo__text--short"> ${firstItem} - ${lastItem} / ${resultTotal}</span>
                 <i18n-text key="${this.i18nKey}.txtAllResults" class="listInfo__text--verbose">
-                    <i18n-replace name="resultCount">
+                    <i18n-replace token="resultCount">
                         <strong>${resultTotal}</strong>
                     </i18n-replace>
-                    <i18n-replace name="pageCount">
+                    <i18n-replace token="pageCount">
                         <strong>${firstItem} - ${lastItem}</strong>
                     </i18n-replace>
                 </i18n-text>
